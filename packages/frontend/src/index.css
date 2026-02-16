@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Background layers */
+        --bg-depth-1: #0a0612;
+        /* Deepest - main bg */
+        --bg-depth-2: #160b24;
+        /* Cards, elevated surfaces */
+        --bg-depth-3: #241838;
+        /* Hover states */
+
+        /* Accent colors */
+        --accent-primary: #a78bfa;
+        /* Electric purple */
+        --accent-secondary: #22d3ee;
+        /* Cyan glow */
+        --accent-tertiary: #fb7185;
+        /* Rose pink for errors/alerts */
+
+        /* Text */
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #64748b;
+
+        /* Semantic */
+        --success: #34d399;
+        --warning: #fbbf24;
+        --error: #fb7185;
+
+        /* Border */
+        --border: #241838;
+
+        --radius: 0.5rem;
+    }
+}
+
+@layer base {
+    * {
+        border-color: #241838;
+    }
+
+    body {
+        @apply bg-neural-night-depth-1 text-text-primary font-body;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0612;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #241838;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a78bfa;
+}
+
+/* Custom styles for our components */
+.btn-primary {
+    @apply px-6 py-3 bg-accent-primary text-white rounded-lg font-medium hover:bg-[#8b6eff] transition-all duration-300 shadow-lg shadow-accent-primary/20 hover:shadow-accent-primary/40;
+}
+
+.btn-secondary {
+    @apply px-6 py-3 border border-accent-secondary text-accent-secondary rounded-lg font-medium hover:bg-accent-secondary/10 transition-all duration-300;
+}
+
+.card {
+    @apply bg-neural-night-depth-2 p-6 rounded-xl border border-neural-night-depth-3 shadow-lg;
+}
+
+.input {
+    @apply w-full px-4 py-3 bg-neural-night-depth-2 border border-neural-night-depth-3 rounded-lg text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent-primary focus:border-transparent transition-colors;
+}
+
+/* Glow effect utility */
+.glow-effect {
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.3);
+}
+
+/* Custom search input with cmd+k shortcut indicator */
+.search-with-shortcut {
+    @apply flex items-center justify-between pr-3;
+}
+
+.search-shortcut {
+    @apply text-xs px-2 py-1 bg-neural-night-depth-3 text-text-muted rounded-md border border-neural-night-depth-1;
+}

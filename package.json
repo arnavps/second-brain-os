@@ -1,0 +1,31 @@
+{
+    "name": "second-brain-os",
+    "version": "1.0.0",
+    "description": "A personal knowledge management system that auto-captures information across all apps, uses AI to understand and connect concepts, and enables instant retrieval through natural language search.",
+    "private": true,
+    "workspaces": [
+        "packages/*"
+    ],
+    "scripts": {
+        "dev": "concurrently \"npm run dev --workspace=backend\" \"npm run dev --workspace=frontend\"",
+        "build": "npm run build --workspaces",
+        "dev:extension": "npm run dev --workspace=extension",
+        "build:extension": "npm run build --workspace=extension"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2",
+        "dotenv-cli": "^11.0.0"
+    },
+    "keywords": [
+        "knowledge-management",
+        "ai-search",
+        "personal-organization",
+        "semantic-search",
+        "browser-extension"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "@fastify/cors": "^11.2.0"
+    }
+}
